@@ -12,14 +12,19 @@ while true; do
   read -p "> " user_input
   [[ "$user_input" == "exit" ]] && break
 
+  payload=$(jq -n \
+    --arg msg "$user_input" \
+    '{
+      model:"gpt-5.5",
+      input:$msg
+    }')
+
   # Send input to OpenAI API
   response=$(curl -s https://api.openai.com/v1/chat/completions \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
-    -d "{
-      \"model\": \"gpt-4o-mini\",
-      \"messages\": [{\"role\": \"user\", \"content\": \"$user_input\"}]
-    }" | jq -r '.choices[0].message.content')
+    -d "$payload"
+  )
 
   echo "$response"
 done
