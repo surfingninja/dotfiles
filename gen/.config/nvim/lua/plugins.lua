@@ -53,6 +53,9 @@ require("lazy").setup({
           lsp_format = "fallback",
         },
       })
+      vim.api.nvim_create_user_command("Format", function()
+          require("conform").format({ async = false })
+      end, { desc = "Format current buffer" })
     end,
   },
   {

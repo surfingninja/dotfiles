@@ -22,6 +22,10 @@ vim.keymap.set("v", "<A-Up>", ":m <.-2<CR>==gi")
 vim.keymap.set("v", "<Tab>", ">gv", { desc = "Indent selection" })
 vim.keymap.set("v", "<S-Tab>", "<gv", { desc = "Dedent selection" })
 
+vim.keymap.set({ "n", "v" }, "<leader><M-f>", function()
+    require("conform").format({ async = false, lsp_format = "fallback" })
+end, { desc = "Format buffer or selection" })
+
 vim.keymap.set("n", "<leader>cc", function()
   local file = vim.fn.expand("%")
   local output = vim.fn.expand("%:r")
