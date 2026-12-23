@@ -107,14 +107,23 @@ vim.lsp.config.eslint = {
 }
 
 vim.lsp.enable({
-  "lua_ls",
-  "solargraph",
+  "clangd",
   "ts_ls",
   "eslint",
-  "gopls",
-  "tailwindcss",
+  "lua_ls",
+  "bashls",
+  "jsonls",
   "yamlls",
-  "clangd"
+  "dockerls",
+  "docker_compose_language_service",
+  "terraformls",
+  "azure_pipelines_ls",
+  "tailwindcss",
+  "solargraph",
+  "gopls",
+  "pylsp",
+  "codebook",
+  "ast_grep"
 })
 
 -- LSP keymaps (unchanged)

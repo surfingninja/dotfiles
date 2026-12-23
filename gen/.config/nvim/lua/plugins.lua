@@ -38,6 +38,8 @@ require("lazy").setup({
     config = function()
       require("conform").setup({
         formatters_by_ft = {
+          c = { "clang_format" },
+          cpp = { "clang_format" },
           javascript = { "prettier" },
           javascriptreact = { "prettier" },
           typescript = { "prettier" },
@@ -78,6 +80,8 @@ require("lazy").setup({
     dependencies = { "nvim-lua/plenary.nvim" }
   },
   {
-    "sainnhe/everforest", priority = 1000, name = "everforest"
+    "sainnhe/everforest",
+    priority = 1000,
+    name = "everforest"
   }
 })
