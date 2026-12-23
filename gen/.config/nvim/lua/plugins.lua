@@ -33,6 +33,37 @@ require("lazy").setup({
   {
     "neoclide/coc.nvim", branch = "release"
   },
+  {
+  "stevearc/conform.nvim",
+    config = function()
+      require("conform").setup({
+        formatters_by_ft = {
+          javascript = { "prettier" },
+          javascriptreact = { "prettier" },
+          typescript = { "prettier" },
+          typescriptreact = { "prettier" },
+          json = { "prettier" },
+          css = { "prettier" },
+          html = { "prettier" },
+        },
+        format_on_save = {
+          timeout_ms = 500,
+          lsp_format = "fallback",
+        },
+      })
+    end,
+  },
+  {
+  "mfussenegger/nvim-dap",
+    dependencies = {
+      "rcarriga/nvim-dap-ui",
+      "nvim-neotest/nvim-nio",
+    },
+    config = function()
+      require("dap").set_log_level("INFO")
+      require("dapui").setup()
+    end,
+  },
   -- search
   {
     "vinnymeller/swagger-preview.nvim",

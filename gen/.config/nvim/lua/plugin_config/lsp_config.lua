@@ -34,9 +34,21 @@ local function root_dir(fname)
   
   local root = util.root_pattern(
     ".git",
+    ".clangd",
+    "compile_commands.json",
+    "compile_flags.txt",
+    "CMakeLists.txt",
+    "Makefile",
+    "meson.build",
+    "package.json",
+    "go.mod",
     "package.json",
     "tsconfig.json",
-    "go.mod"
+    "jsconfig.json",
+    "eslint.config.js",
+    "eslint.config.mjs",
+    ".eslintrc",
+    ".eslintrc.json"
   )(fname) or util.path.dirname(fname) or safe_cwd()
 
   if root then
@@ -70,25 +82,39 @@ lspconfig.lua_ls = {
 }
 
 -- Other
-vim.lsp.config.solargraph  = { capabilities = capabilities, root_dir = root_dir }
+vim.lsp.config.solargraph  = { 
+  capabilities = capabilities, 
+  root_dir = root_dir }
 vim.lsp.config.ts_ls       = { 
   capabilities = capabilities, 
   root_dir = root_dir, 
   filetypes = { "javascript", "typescript", "javascriptreact", "typescriptreact" } }
-vim.lsp.config.gopls  	   = { capabilities = capabilities, root_dir = root_dir }
+vim.lsp.config.gopls  	   = { 
+  capabilities = capabilities, 
+  root_dir = root_dir }
 vim.lsp.config.tailwindcss = { 
   capabilities = capabilities, 
   root_dir = root_dir, 
   filetypes = { "html", "css", "javascript", "typescript", "tsx", "jsx" } }
 vim.lsp.config.yamlls = { capabilities = capabilities }
+vim.lsp.config.clangd = {
+    capabilities = capabilities,
+    root_dir = root_dir
+}
+vim.lsp.config.eslint = {
+  capabilities = capabilities,
+  root_dir = root_dir
+}
 
 vim.lsp.enable({
   "lua_ls",
   "solargraph",
   "ts_ls",
+  "eslint",
   "gopls",
   "tailwindcss",
-  "yamlls"
+  "yamlls",
+  "clangd"
 })
 
 -- LSP keymaps (unchanged)

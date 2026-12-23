@@ -5,6 +5,7 @@ local mlsp = require("mason-lspconfig")
 
 mlsp.setup({
   ensure_installed = {  "ts_ls",
+                        "eslint",
                         "lua_ls",
                         "bashls",
                         "jsonls",
@@ -16,7 +17,8 @@ mlsp.setup({
                         "terraformls",
                         "ast_grep",
                         "solargraph",
-                        "codebook"
+                        "codebook",
+                        "clangd"
   }
 })
 
